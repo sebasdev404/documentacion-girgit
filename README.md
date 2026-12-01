@@ -2,7 +2,9 @@
 
 ## Estado y siguiente entrega
 
-- [Plan de novedades académicas y reconocimiento de resultados](<educativo-saas/Logica del negocio/04-procesos-academicos/plan-novedades-academicas-y-reconocimiento-de-resultados-2026-11-11.md>). Propuesta pendiente de revisión para correcciones posteriores a la matrícula, traslados, ingreso tardío, notas anteriores y promoción anticipada. Incluye permisos, auditoría, etapas y criterios de aceptación.
+- [Estado de matrículas y trayectoria por módulo](<educativo-saas/Logica del negocio/04-procesos-academicos/pendientes-matriculas-y-trayectoria.md>). Reúne el flujo de inscripción y renovación, las funciones implementadas, los casos probados en desarrollo y las decisiones que debe tomar el colegio.
+- [Plan de novedades académicas y reconocimiento de resultados](<educativo-saas/Logica del negocio/04-procesos-academicos/plan-novedades-academicas-y-reconocimiento-de-resultados-2026-11-11.md>). Explica permisos, auditoría y criterios de aceptación para correcciones de matrícula, traslados, ingreso tardío, notas anteriores y promoción anticipada.
+- [Dashboard por perfil](<educativo-saas/Arquitectura/_Globales/14 - Dashboard por perfil.md>). Detalla las fuentes, la caché y las tarjetas disponibles para plataforma y colegio, junto con las ampliaciones pendientes.
 
 - [Calendario, eventos y cierre del ciclo académico](<educativo-saas/Logica del negocio/04-procesos-academicos/plan-cierre-ciclo-academico-y-eventos-2026-10-14.md>): plan histórico y avances locales; los indicadores actuales son descriptivos y existe emisión individual de boletines.
 
