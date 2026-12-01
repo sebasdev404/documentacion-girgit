@@ -2,6 +2,7 @@
 
 ## Estado y siguiente entrega
 
+- [Entrega del 1 de diciembre de 2026 y pendientes por módulo](<educativo-saas/Arquitectura/_Globales/15 - Estado de entrega y traslado local.md>). Incluye el traslado de datos de desarrollo a un equipo nuevo.
 - [Estado de matrículas y trayectoria por módulo](<educativo-saas/Logica del negocio/04-procesos-academicos/pendientes-matriculas-y-trayectoria.md>). Reúne el flujo de inscripción y renovación, las funciones implementadas, los casos probados en desarrollo y las decisiones que debe tomar el colegio.
 - [Plan de novedades académicas y reconocimiento de resultados](<educativo-saas/Logica del negocio/04-procesos-academicos/plan-novedades-academicas-y-reconocimiento-de-resultados-2026-11-11.md>). Explica permisos, auditoría y criterios de aceptación para correcciones de matrícula, traslados, ingreso tardío, notas anteriores y promoción anticipada.
 - [Dashboard por perfil](<educativo-saas/Arquitectura/_Globales/14 - Dashboard por perfil.md>). Detalla las fuentes, la caché y las tarjetas disponibles para plataforma y colegio, junto con las ampliaciones pendientes.
