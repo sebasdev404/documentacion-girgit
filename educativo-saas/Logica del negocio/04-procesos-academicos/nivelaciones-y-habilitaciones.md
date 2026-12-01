@@ -75,6 +75,12 @@ Pendiente (autogenerado) → En proceso → Aprobada
 - **RN-NH-005 — Inmutabilidad post-cierre del año:** los procesos de nivelación y habilitación de años cerrados son inmutables.
 - **RN-NH-006 — Auditoría obligatoria:** registro y edición de notas de nivelación / habilitación quedan en el log.
 
+## Rectificación de una definitiva de periodo con recuperación
+
+En la ficha de matrícula, el responsable autorizado registra la rectificación con motivo y soporte. Cuando la nota proviene de la planilla de un periodo cerrado, se utiliza una autorización individual. Al guardar la nueva definitiva, la recuperación correspondiente queda en el historial. Se conservan la nota que la originó, el resultado del refuerzo, la política aplicada y la definitiva que estuvo vigente. El historial identifica también a quien registró la corrección, la fecha y el motivo.
+
+En la prueba con Ana, Matemáticas tuvo 2,0, llegó a 4,0 mediante recuperación y quedó en 3,5 tras la rectificación. El primer boletín conserva el 4,0. El boletín rectificado se vincula al anterior y muestra 3,5 una sola vez. Desde la lista de boletines se puede consultar el historial de nivelaciones incluso cuando el estudiante ya aprobó la materia. La misma regla se aplica a una equivalencia de certificado rectificada desde su expediente.
+
 ## Notas y pendientes
 
 - **[Decisión tomada]** El tratamiento de la nota de nivelación aprobada es **configurable por colegio**: puede **sustituir** la nota original, **promediarse** con ella, o registrarse como **nota adicional sumable** según política del colegio. Regla: **RN-NH-070 — Tratamiento de la nota de nivelación configurable (sustitución, promedio o nota adicional)**.

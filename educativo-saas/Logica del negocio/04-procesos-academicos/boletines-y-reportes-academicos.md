@@ -99,6 +99,28 @@ Más allá del boletín por estudiante, el sistema genera:
 
 Ver [[../09-reportes-y-analitica/reportes-academicos|Reportes académicos]] y [[../11-plataforma-y-operacion/gestion-documental|Gestión documental]].
 
+### Certificado final de notas
+
+En **Matrículas → Matriculados**, selecciona el año cerrado, abre la ficha del estudiante y pulsa **Emitir certificado final de notas**. El firmante aparece junto al botón. Rectoría tiene el permiso de emisión por defecto. Se puede delegar en coordinación académica, coordinación combinada o secretaría mediante la matriz. Para abrir la ficha también se requiere el permiso de gestión de matrículas.
+
+El certificado usa los resultados de la decisión anual aprobada que se revisó al cerrar el año. Muestra una definitiva por asignatura o por área según el ámbito de aprobación del SIEE. Para el promedio general muestra las asignaturas que sustentan la decisión. Se puede emitir en años cerrados o archivados, incluso si el colegio todavía no ha emitido el boletín final.
+
+La serie **CF** es propia de cada colegio. Repetir la emisión para la misma decisión recupera el mismo documento. Si el colegio reabre el año, aprueba una nueva versión de la decisión y vuelve a cerrar, la ficha permite emitir otro certificado y conserva los PDF anteriores. La auditoría registra al firmante y las descargas. El QR y el código impreso permiten consultar el emisor, el consecutivo y la fecha de expedición. Las notas se consultan en el PDF.
+
+**Muestra local.** En el colegio de pruebas Inscripciones, Ana Promoción tiene una matrícula histórica simulada de 2026 en Primero A. Su CF-000001 contiene Matemáticas 4,1 y Ciencias Naturales 4,4. Se leyó el QR de la página renderizada y también se verificó el código impreso en el portal local del colegio.
+
+### Constancia de estudio
+
+En **Matrículas → Matriculados → Ver ficha → Constancias de estudio**, el colegio puede emitir un PDF cuando el estudiante tiene matrícula activa y grupo confirmado en un año planificado o en curso. Una admisión pendiente de grupo todavía no tiene matrícula que certificar. El documento acredita la inscripción en el año indicado, incluso si las clases aún no han empezado.
+
+Para emitir o descargar se requieren los permisos de gestionar matrículas y de emitir constancias de estudio. Rectoría tiene el segundo por defecto. La matriz permite delegarlo en secretaría o coordinación académica o combinada. El nombre del usuario que emite queda registrado como firmante. La auditoría registra tanto la emisión como las descargas.
+
+El PDF conserva el colegio, estudiante, año, grado, grupo, fecha, firmante y consecutivo de la serie **CE** del colegio. La ficha ofrece una emisión por ubicación registrada en la trayectoria. Repetir la acción conserva el consecutivo. Cuando el colegio registra un cambio de grado o grupo, puede emitir otra constancia. Ambas quedan disponibles con sus datos originales, incluso tras cerrar el año.
+
+El destinatario puede escanear el QR o escribir el código impreso en el portal de verificación del colegio. La consulta pública devuelve únicamente colegio emisor, consecutivo y fecha de expedición. La verificación acredita la emisión del documento en esa fecha. El PDF descargado desde la ficha se coteja con la huella del archivo original.
+
+**Prueba local con Ana.** En la prueba de traslado se emitieron CE-000001 para Primero A y CE-000002 para Primero B. Tras cerrar el año, la descarga de CE-000001 siguió siendo idéntica al primer archivo. Por separado, en el colegio local «Inscripciones» se emitió la muestra de Ana Promoción en Segundo A y se verificó su QR contra el portal del colegio.
+
 ## Reglas de negocio
 
 - **RN-BR-001 — Generación tras cierre del periodo:** los boletines parciales solo pueden generarse después del cierre del periodo correspondiente.

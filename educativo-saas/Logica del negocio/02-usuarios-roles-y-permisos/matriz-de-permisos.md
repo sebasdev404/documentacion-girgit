@@ -10,7 +10,7 @@ tags: [permisos, autorizacion, matriz]
 
 Tabla rol × acción. Para cada acción del sistema, se indica qué roles pueden ejecutarla.
 
-Los permisos para corregir matrículas confirmadas, reconocer resultados anteriores e incorporar resultados en periodos cerrados se proponen en el [plan de novedades académicas](../04-procesos-academicos/plan-novedades-academicas-y-reconocimiento-de-resultados-2026-11-11.md). Su asignación y sus claves operativas están pendientes de revisión e incorporación al catálogo.
+La matriz de Matrículas incluye correcciones, rectificaciones, certificados, equivalencias y autorizaciones individuales. Rectoría dispone de **Autorizar una definitiva individual en un periodo cerrado**. La plataforma puede delegarlo en coordinación académica o combinada. Para utilizar la autorización se requiere ser el responsable designado y contar con los permisos de gestión de matrículas y registro de valoraciones. [Procedimiento](../04-procesos-academicos/matriculas.md#definitivas-en-periodos-cerrados)
 
 ## Convenciones
 
@@ -106,22 +106,29 @@ Abreviaturas de columna:
 
 ## Matrícula y secretaría
 
-### Ingreso estudiantil por enlace — implementado localmente, 2026-10-07
+### Ingreso estudiantil por enlace
 
-Capacidad de plan `academico`. Consulta (`ingreso.ver`) es adicionalmente obligatoria para revisar, decidir, cambiar grado y asignar. Rector estructural; delegaciones configurables inicialmente OFF. El portal público usa enlace privado/desafío HttpOnly + PIN de cuatro dígitos del solicitante, no un rol de estudiante/acudiente. No se crean cuentas de acudiente.
+La capacidad de plan `academico` y el permiso `ingreso.ver` se exigen para revisar, decidir, cambiar el grado o asignar el grupo. La activación del PIN requiere además `ingreso.revisar` o `ingreso.configurar`. El rector conserva acceso estructural y las delegaciones empiezan desactivadas. La familia consulta su expediente con tipo de documento, número y PIN de ocho dígitos. El estudiante nuevo recibe su cuenta al confirmar el grupo.
 
 | Permiso / acción | SA | R | CA | CC | CK | SE | DO | DG | EA |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `ingreso.configurar`: política institucional de matrículas, convocatorias y requisitos | — | ✅ | ❌ | ❌ | ❌ | ⚠️❌ | ❌ | ❌ | ❌ |
 | `ingreso.ver`: solicitudes y archivos privados | — | ✅ | ⚠️❌ | ❌ | ⚠️❌ | ⚠️❌ | ❌ | ❌ | ❌ |
-| `ingreso.revisar`: aprobar/rechazar documentos | — | ✅ | ❌ | ❌ | ❌ | ⚠️❌ | ❌ | ❌ | ❌ |
-| `ingreso.decidir`: aprobar/rechazar/espera/correcciones | — | ✅ | ❌ | ❌ | ❌ | ⚠️❌ | ❌ | ❌ | ❌ |
+| `ingreso.revisar` para revisar archivos, solicitar correcciones y validar el expediente | — | ✅ | ❌ | ❌ | ❌ | ⚠️❌ | ❌ | ❌ | ❌ |
+| `ingreso.decidir` para admitir, rechazar, dejar en espera o anular | — | ✅ | ❌ | ❌ | ❌ | ⚠️❌ | ❌ | ❌ | ❌ |
 | `ingreso.cambiar_grado`: proponer/aprobar otro grado con motivo | — | ✅ | ❌ | ❌ | ❌ | ⚠️❌ | ❌ | ❌ | ❌ |
 | `ingreso.asignar`: grupos y matrícula académica | — | ✅ | ⚠️❌ | ❌ | ⚠️❌ | ⚠️❌ | ❌ | ❌ | ❌ |
+| `academico.matriculas.corregir` para corregir grado o grupo después de la matrícula | — | ✅ | ⚠️❌ | ❌ | ⚠️❌ | ⚠️❌ | ❌ | ❌ | ❌ |
+| `academico.matriculas.rectificar` para rectificar una actuación y adjuntarle soportes | — | ✅ | ⚠️❌ | ❌ | ⚠️❌ | ⚠️❌ | ❌ | ❌ | ❌ |
+| `academico.matriculas.registrar_externas` para cargar un certificado y transcribir sus definitivas | — | ✅ | ⚠️❌ | ❌ | ⚠️❌ | ⚠️❌ | ❌ | ❌ | ❌ |
+| `academico.matriculas.aprobar_equivalencias` para aprobar una equivalencia o dejar una materia sin equivalencia tras revisar el certificado | — | ✅ | ⚠️❌ | ❌ | ⚠️❌ | ❌ | ❌ | ❌ | ❌ |
+| `academico.matriculas.rectificar_equivalencias` para rectificar una definitiva externa aprobada con motivo y soporte | — | ✅ | ⚠️❌ | ❌ | ⚠️❌ | ❌ | ❌ | ❌ | ❌ |
+
+La corrección, el registro de definitivas externas y la aprobación de equivalencias requieren además acceso a gestión de matrículas. El personal con registro o aprobación puede consultar los resultados externos del expediente y descargar el certificado vinculado. La consulta de las notas de actividades en la ficha requiere el permiso general para consultar consolidados o editar notas fuera de la asignación propia.
 
 **Política aceptada el 14 de octubre de 2026:** `ingreso.configurar` habilita **Ajustes institucionales > Configuración de matrículas** y su acceso directo desde **Matrículas por enlace**, con los mismos controles de permiso y plan. Incluye rangos permanentes por grado, aviso institucional versionado y resolución de valores heredados en el mismo formulario. Secretaría puede recibir la delegación; no se exige rol rector adicional. Fuente canónica: [[../04-procesos-academicos/matriculas|Matrículas por enlace]], RN-MA-018 a RN-MA-021.
 
-**Salida institucional (15 de octubre de 2026):** `estudiantes.egreso.gestionar` autoriza listar candidatos estudiantes y marcar manualmente el egreso. Por defecto lo usa solo el superadministrador suplantando al colegio; rector, secretaría y coordinaciones académicas pueden recibirlo mediante las celdas configurables de la matriz, inicialmente apagadas. No habilita borrar el usuario ni cambiar el resultado académico. La cuenta egresada pierde acceso y conserva su historial. La renovación del siguiente año, usando el mismo usuario y el grado destino, es un proceso separado aún pendiente.
+**Salida institucional (15 de octubre de 2026):** `estudiantes.egreso.gestionar` autoriza listar candidatos estudiantes y marcar manualmente el egreso. Por defecto lo usa solo el superadministrador suplantando al colegio; rector, secretaría y coordinaciones académicas pueden recibirlo mediante las celdas configurables de la matriz, inicialmente apagadas. No habilita borrar el usuario ni cambiar el resultado académico. La cuenta egresada pierde acceso y conserva su historial. La renovación anual de un estudiante activo reutiliza su cuenta y conserva la matrícula histórica. Para autorizar el regreso se usa un permiso independiente, `estudiantes.reincorporacion.autorizar`. Sus celdas comienzan apagadas para rector, secretaría, coordinación académica y coordinación combinada. Con este permiso se puede consultar el listado de egresados y autorizar el regreso con motivo obligatorio. La auditoría conserva ambas actuaciones.
 
 **Correo institucional:** `config.correo` es estructural del rector y denegado para los demás roles del tenant. Además de ese permiso se verifica el rol rector explícitamente; delegarlo no habilita acceso. Permite primera configuración y solicitar cambios, **no editar libremente una conexión guardada**. Editar/desconectar exige aprobación del superadministrador central, de un uso y 24 horas, ligada a rector/colegio/acción/versión. No existe permiso delegable para aprobar. La suplantación no permite aprobar ni evita este bloqueo. No es acceso a buzones o documentos; incluido en configuración básica sin gate adicional.
 

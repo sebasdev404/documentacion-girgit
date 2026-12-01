@@ -13,7 +13,11 @@ tags: [matriculas, trayectoria, traslados, calificaciones, siee, promocion, audi
 
 El colegio necesita decidir cómo tratar las diferencias de currículo, actividades, escalas y periodos. El sistema debe presentar las evidencias, aplicar las reglas aprobadas y registrar la decisión. La propuesta inicial mantiene pendientes los resultados que requieren soporte o valoración hasta que el colegio resuelva su tratamiento.
 
+**Avance local del 17 de noviembre de 2026.** La corrección administrativa de una matrícula confirmada ya conserva grupo anterior, grupo de destino, motivo, responsable y fechas. Se implementaron también las rectificaciones vinculadas y los soportes privados, que pueden incorporarse al guardar o después con motivo y responsable. El procedimiento y sus permisos están en [Matrículas](matriculas.md#corrección-de-grado-o-grupo-después-de-la-matrícula). La ficha también permite registrar definitivas certificadas por materia y periodo y aprobar sus equivalencias. Las equivalencias externas aprobadas se incorporan a la planilla, al cálculo anual y a los boletines. El 18 de noviembre se implementó el expediente de promoción anticipada de primer periodo. [Procedimiento de promoción anticipada](promocion-y-reprobacion.md#promoción-anticipada) [Procedimiento de definitivas externas](matriculas.md#definitivas-de-otro-colegio)
+
 ## Relación con los procesos existentes
+
+El seguimiento del 17 de noviembre identifica la próxima entrega de cada módulo y el caso que permite comprobarla. [Pendientes de matrículas y trayectoria](pendientes-matriculas-y-trayectoria.md)
 
 - [Matrículas](matriculas.md) describe el ingreso y la confirmación de la matrícula.
 - [Calificaciones](calificaciones.md) contiene el registro y cálculo académico ordinario.
@@ -134,7 +138,7 @@ El sistema resolverá un único resultado efectivo por estudiante, materia y per
 
 Cuando concurran un resultado ordinario y otro propuesto, la interfaz mostrará el conflicto. Una decisión motivada determinará el resultado efectivo y conservará sus versiones y antecedentes. Una recuperación posterior deberá poder identificar el resultado sobre el que se aplicó.
 
-Se propone una operación específica para incorporar resultados anteriores en periodos cerrados. Su autorización delimitará estudiante, materia, periodo, motivo y soporte. Los registros conservarán la fecha real de incorporación.
+En local, la [autorización individual](matriculas.md#definitivas-en-periodos-cerrados) delimita la matrícula, la materia, el periodo cerrado y el responsable que puede registrar la definitiva. Se exigen motivo y soporte. La fecha de autorización y la de incorporación se conservan por separado. El año debe estar en curso y el cierre del periodo continúa vigente para el grupo.
 
 El tratamiento de años ya cerrados debe integrar el procedimiento institucional existente de corrección y reapertura autorizada. La primera etapa se centrará en el año de la matrícula que todavía esté en curso o preparación, según la operación.
 
@@ -244,7 +248,7 @@ Cada etapa incluirá frontend, backend, esquema PostgreSQL cuando corresponda, p
 5. Definir la consolidación de evidencias cuando el movimiento ocurre dentro de un periodo.
 6. Precisar el tratamiento de años cerrados y de boletines ya expedidos.
 7. Validar las reglas aplicables por nivel educativo y las condiciones de promoción anticipada.
-8. Definir constancias, firmantes y datos de verificación documental.
+8. La constancia de estudio y la de promoción anticipada ya tienen permiso de emisión, firmante, consecutivo y verificación pública por colegio. Para la constancia de estudio, cada ubicación confirmada conserva su PDF en la ficha. El [certificado final de notas](boletines-y-reportes-academicos.md#certificado-final-de-notas) se emite con la decisión anual aprobada de un año cerrado y conserva cada emisión en la ficha. [Emisión y consulta](boletines-y-reportes-academicos.md#constancia-de-estudio)
 9. Confirmar plazos y destinatarios de seguimiento, novedades y correo.
 10. Validar el traslado de antecedentes entre sedes con bases de datos aisladas.
 
