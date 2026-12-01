@@ -97,7 +97,7 @@ Detalle en [[../06-monetizacion-y-pagos/pagos-de-pensiones|Pagos de pensiones]] 
 - El envío acepta una versión concreta del aviso. Si cambia antes de enviar, se detiene el envío y se exige leer y aceptar el texto actualizado.
 - Hasta el primer guardado institucional se conservan los valores heredados de las convocatorias. Solo se sugieren valores existentes inequívocos; los conflictos requieren una elección explícita en el mismo formulario, sin deducir rangos ni escoger automáticamente un aviso.
 - **Por convocatoria:** campos obligatorios/opcionales, documentos comunes o por grado, grados ofrecidos y cupos opcionales. El año, fechas y habilitación del enlace siguen siendo propios de la convocatoria.
-- **Acceso privado sin pago:** enlace privado más PIN de cuatro dígitos, o desafío privado HttpOnly más PIN en el navegador que inició la solicitud. El vencimiento es una fecha fija opcional por convocatoria; sin fecha no caduca por tiempo. Sustituye la antigua vigencia de 15 días tras el pago. No se crean usuarios de acudiente.
+- En las convocatorias actuales, la familia solicita el PIN desde el enlace compartido por el colegio. Tras la activación manual, consulta su expediente con tipo de documento, número y PIN de ocho dígitos. La convocatoria fija la fecha y hora de vencimiento o permite el acceso sin vencimiento por tiempo.
 
 Política aceptada y reglas canónicas RN-MA-015 y RN-MA-018 a RN-MA-021 en [[../04-procesos-academicos/matriculas|Matrículas por enlace]]. Esta actualización documental no certifica despliegue ni pruebas de correo real.
 
@@ -124,7 +124,7 @@ Detalle en [[../05-comunicacion/agenda-y-publicaciones|Agenda y publicaciones]].
 | Rangos institucionales de edad por grado estable | Habilitado + mínimo/máximo inclusivos | Sin edades predefinidas; deshabilitado = sin límite | `ingreso.configurar` + plan `academico` |
 | Aviso institucional de privacidad de matrículas | Texto versionado | Valores heredados hasta el primer guardado institucional | `ingreso.configurar` + plan `academico` |
 | Documentos requeridos en matrícula por enlace | Lista por convocatoria, común o por grado | — | `ingreso.configurar` + plan `academico` |
-| Vencimiento del enlace privado y PIN de cuatro dígitos | Fecha fija opcional por convocatoria | Sin fecha = sin caducidad por tiempo | `ingreso.configurar` + plan `academico` |
+| Vencimiento del PIN de inscripción | Fecha y hora opcionales por convocatoria | Sin fecha, el PIN no caduca por tiempo | `ingreso.configurar` + plan `academico` |
 | Cupos de convocatoria por grado | Entero opcional | Sin valor = sin tope propio del enlace | `ingreso.configurar` + plan `academico` |
 | Permisos de publicación por rol | Configuración | Defaults del sistema | Administrador |
 | Eventos notificables (activar/desactivar) | Booleano por evento | Defaults del sistema | Administrador |

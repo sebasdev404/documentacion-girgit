@@ -6,34 +6,24 @@ estado: implementado-local
 tags: [caso-de-uso, matricula, ingreso]
 ---
 
-# CU-002: Aprobar y matricular un estudiante nuevo
+# CU-002 — Revisar la inscripción y confirmar el grupo
 
-Versión del 7 de octubre de 2026. Sustituye el borrador que exigía pago y cuentas de acudiente. Referencia: [[../04-procesos-academicos/matriculas|Matrículas por enlace]]. La matrícula académica manual de usuarios existentes conserva su flujo independiente.
+**Actor principal.** El personal autorizado del colegio. El expediente llega desde el [portal de inscripción](CU-003-pre-matricula-desde-portal.md) con el estado `enviada`. El personal necesita acceso al expediente y el permiso de cada operación.
 
-## Actores y precondiciones
+## Recorrido del colegio
 
-Rector o personal delegado con `ingreso.ver`, `ingreso.revisar`, `ingreso.decidir` y/o `ingreso.asignar`, según la acción. Capacidad `academico`, año válido y solicitud enviada desde CU-003. No requiere cuenta del aspirante ni pago.
+1. Abrir **Matrículas → Solicitudes → Ver expediente**. Comprobar el grado solicitado y revisar la última versión de los archivos correspondientes a ese grado.
+2. Pulsar **Aprobar documento** para cada archivo conforme. Para pedir una corrección, señalar el dato o documento, escribir el motivo y fijar el plazo. La familia corrige y reenvía con el mismo PIN. Si el colegio cambia el grado antes de confirmar, necesita `ingreso.cambiar_grado`, debe registrar el motivo y revisar la edad y los requisitos del nuevo grado.
+3. Pulsar **Validar documentación**. El sistema comprueba los documentos obligatorios, las aprobaciones y las correcciones pendientes. Al pasar a `validada`, registra el aviso **Tu documentación fue validada** para su envío por correo. La aprobación individual del último archivo deja esta validación pendiente.
+4. Pulsar **Admitir estudiante** y confirmar la decisión. La admisión requiere el expediente validado y cupo del grado si la convocatoria lo limita. La solicitud pasa a `aprobada`, se comunica la admisión y queda pendiente la asignación de grupo. El colegio también puede comunicar espera o rechazo con un motivo.
+5. Seleccionar un grupo activo del grado aprobado y pulsar **Confirmar matrícula**. En una distribución por propuesta, el operador revisa los grupos antes de confirmar. El servidor vuelve a comprobar los cupos y el año. Una propuesta por sí sola no reserva plazas.
+6. Comprobar el estado `matriculada` y el grupo asignado. Para un estudiante nuevo, la confirmación crea la cuenta y la matrícula y genera los correos de acceso y de grupo confirmado. La contraseña temporal vence a las 72 horas y el estudiante debe cambiarla al ingresar. Una renovación válida conserva la cuenta y añade la matrícula del nuevo año.
 
-## Flujo
+## Criterios de aceptación
 
-1. Abrir bandeja y expediente.
-2. Revisar última versión de documentos: aprobar o solicitar corrección con motivo.
-3. Aspirante corrige y reenvía.
-4. Aprobar grado solicitado o diferente con `ingreso.cambiar_grado`, motivo y requisitos completos del nuevo grado.
-5. Validar documentos, envío, consentimiento, cupo, límite del plan y ausencia de cuenta/documento duplicado.
-6. Crear cuenta estudiantil con contraseña temporal obligatoria de cambiar y notificar; estado `aprobada`, sin grupo.
-7. Seleccionar grupo o generar propuesta automática y revisarla.
-8. Confirmar revalida cupos y crea matrícula activa del año/grupo; notifica y pasa a `matriculada`.
+- Si falta un documento exigible o queda una corrección pendiente, la acción de validar se bloquea.
+- Si el cupo del grupo se ocupa después de la propuesta, la confirmación se rechaza. Repetir una confirmación ya aceptada para el mismo grupo conserva una sola matrícula.
+- `ingreso.ver` se exige junto con `ingreso.revisar` para revisar y validar, `ingreso.decidir` para admitir y `ingreso.asignar` para confirmar.
+- Tras confirmar la matrícula, una corrección de ubicación con efectos en notas e historial pertenece al plan de trayectoria pendiente de revisión.
 
-## Alternativas y aceptación
-
-- No aprobar con documentos pendientes, rechazados o correcciones sin reenviar.
-- Sin cupo: espera explícita, sin cuenta nueva ni reserva automática.
-- Rechazo: motivo en seguimiento y correo.
-- Cupo ocupado después de proponer: rechazar confirmación completa, sin matrículas parciales.
-- Repetir aprobación/asignación: sin duplicados.
-- Cuenta existente: bloqueo, gestionar matrícula académica/renovación independiente.
-- Primer acceso estudiantil: solo contraseña, no configuración institucional.
-- Sin cuotas, contratos firmados, pagos ni usuarios de acudiente.
-
-Verificado por `EnrollmentIntakeTest` y `npm run test:ui:ingreso`. La segunda usa API simulada; no acredita entrega SMTP.
+[Guía de matrículas por enlace](../04-procesos-academicos/matriculas.md) · [Plan de trayectoria académica](../04-procesos-academicos/plan-novedades-academicas-y-reconocimiento-de-resultados-2026-11-11.md)
